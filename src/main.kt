@@ -2,7 +2,7 @@ import ciphers.Ceasar
 import ciphers.XOR
 import ciphers.sdes.Key
 
-fun main() {
+fun main(args: Array<String>) {
     val inputText = "Hello! This is a text for my cipher algorithms, 0n1y 4 l3375 ! @ # $ % ^& * ( )"
     val ceasarEnc = Ceasar.encrypt(inputText.toByteArray())
     val ceasarDec = Ceasar.decrypt(ceasarEnc)
