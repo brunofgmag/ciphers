@@ -1,8 +1,8 @@
 import ciphers.Ceasar
+import ciphers.SDES
 import ciphers.XOR
-import ciphers.sdes.Key
 
-fun main(args: Array<String>) {
+fun main() {
     val inputText = "Hello! This is a text for my cipher algorithms, 0n1y 4 l3375 ! @ # $ % ^& * ( )"
     val ceasarEnc = Ceasar.encrypt(inputText.toByteArray())
     val ceasarDec = Ceasar.decrypt(ceasarEnc)
@@ -20,8 +20,8 @@ fun main(args: Array<String>) {
     println(String(xorEnc))
     println(String(xorDec))
 
-    val key = Key(0b1010000010)
     println("\nS-DES Cipher:")
-    println(key.k1())
-    println(key.k2())
+    val outputArray = SDES.encrypt(inputText.toByteArray())
+    println(String(outputArray))
+    println(String(SDES.decrypt(outputArray)))
 }

@@ -30,7 +30,7 @@ class Key(key : Int) {
 
     fun k1() : Int {
         if(p5l1 != 0b00000 && p5r1 != 0b00000) {
-            return p8(p5l2, p5r2)
+            return p8(p5l1, p5r1)
         }
 
         for(i in 0..4) {
