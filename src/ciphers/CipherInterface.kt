@@ -1,6 +1,8 @@
 package ciphers
 
+import javafx.scene.image.Image
+
 interface CipherInterface {
-    fun encrypt(input: ByteArray) : ByteArray
-    fun decrypt(input: ByteArray) : ByteArray
+    fun encrypt(input: Image, redArray: Array<Array<Double>>, greenArray: Array<Array<Double>>, blueArray: Array<Array<Double>>)
+    fun decrypt(input: Image, redArray: Array<Array<Double>>, greenArray: Array<Array<Double>>, blueArray: Array<Array<Double>>)
 }

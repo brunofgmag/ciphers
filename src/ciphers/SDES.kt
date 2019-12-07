@@ -1,6 +1,10 @@
 package ciphers
 
 import ciphers.sdes.Key
+import javafx.scene.image.Image
+import java.nio.ByteBuffer
+import kotlin.math.abs
+import kotlin.math.roundToLong
 
 object SDES : CipherInterface {
     private val key = Key(0b1010000010)
@@ -142,35 +146,41 @@ object SDES : CipherInterface {
         return p4xor.shl(4).xor(ipr)
     }
 
-    override fun encrypt(input: ByteArray): ByteArray {
+    private fun encrypt(input: Int): Int {
         val k1 = key.k1()
         val k2 = key.k2()
-        var data: Int
-        val output = ByteArray(input.size)
+        var data = sdesProcedure(inputPermitation(input.toInt()), k1)
+        data = swap(data)
 
-        for (i in input.indices) {
-            data = sdesProcedure(inputPermitation(input[i].toInt()), k1)
-            data = swap(data)
-
-            output[i] = inversePermutate(sdesProcedure(data, k2)).toByte()
-        }
-
-        return output
+        return inversePermutate(sdesProcedure(data, k2))
     }
 
-    override fun decrypt(input: ByteArray): ByteArray {
+    private fun decrypt(input: Int): Int {
         val k1 = key.k1()
         val k2 = key.k2()
-        var data: Int
-        val output = ByteArray(input.size)
+        var data = sdesProcedure(inputPermitation(input.toInt()), k1)
+        data = swap(data)
 
-        for (i in input.indices) {
-            data = sdesProcedure(inputPermitation(input[i].toInt()), k1)
-            data = swap(data)
+        return inversePermutate(sdesProcedure(data, k2))
+    }
 
-            output[i] = inversePermutate(sdesProcedure(data, k2)).toByte()
+    override fun encrypt(input: Image, redArray: Array<Array<Double>>, greenArray: Array<Array<Double>>, blueArray: Array<Array<Double>>) {
+        for(x in 0 until input.width.toInt()) {
+            for(y in 0 until input.height.toInt()) {
+                redArray[x][y] = encrypt(redArray[x][y].toInt()).toDouble()
+                greenArray[x][y] = encrypt(greenArray[x][y].toInt()).toDouble()
+                blueArray[x][y] = encrypt(blueArray[x][y].toInt()).toDouble()
+            }
         }
+    }
 
-        return output
+    override fun decrypt(input: Image, redArray: Array<Array<Double>>, greenArray: Array<Array<Double>>, blueArray: Array<Array<Double>>) {
+        for(x in 0 until input.width.toInt()) {
+            for(y in 0 until input.height.toInt()) {
+                redArray[x][y] = decrypt(redArray[x][y].toInt()).toDouble()
+                greenArray[x][y] = decrypt(greenArray[x][y].toInt()).toDouble()
+                blueArray[x][y] = decrypt(blueArray[x][y].toInt()).toDouble()
+            }
+        }
     }
 }

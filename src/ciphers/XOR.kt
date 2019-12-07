@@ -1,22 +1,23 @@
 package ciphers
 
+import javafx.scene.image.Image
 import kotlin.experimental.xor
+import kotlin.math.roundToLong
 
 object XOR : CipherInterface {
-    private const val key = "1337"
+    private const val key = 0b11101110011101111111001111100110000111001010111111
 
-    override fun encrypt(input: ByteArray): ByteArray {
-        val output = ByteArray(input.size)
-
-        input.forEachIndexed { index, byte ->
-//            output[index] = byte ^ (key[index % key.length].toByte())
-            output[index] = byte.xor(key[index % key.length].toByte())
+    override fun encrypt(input: Image, redArray: Array<Array<Double>>, greenArray: Array<Array<Double>>, blueArray: Array<Array<Double>>) {
+        for(x in 0 until input.width.toInt()) {
+            for(y in 0 until input.height.toInt()) {
+                redArray[x][y] = ((redArray[x][y].toLong().xor(key.toLong())).toDouble()) % 256
+                greenArray[x][y] = ((greenArray[x][y].toLong().xor(key.toLong())).toDouble()) % 256
+                blueArray[x][y] = ((blueArray[x][y].toLong().xor(key.toLong())).toDouble()) % 256
+            }
         }
-
-        return output
     }
 
-    override fun decrypt(input: ByteArray): ByteArray {
-        return encrypt(input)
+    override fun decrypt(input: Image, redArray: Array<Array<Double>>, greenArray: Array<Array<Double>>, blueArray: Array<Array<Double>>) {
+        encrypt(input, redArray, greenArray, blueArray)
     }
 }
