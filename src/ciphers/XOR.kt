@@ -5,7 +5,7 @@ import kotlin.experimental.xor
 import kotlin.math.roundToLong
 
 object XOR : CipherInterface {
-    private const val key = 0b11101110011101111111001111100110000111001010111111
+    private const val key = 0b11101110
 
     override fun encrypt(input: Image, redArray: Array<Array<Double>>, greenArray: Array<Array<Double>>, blueArray: Array<Array<Double>>) {
         for(x in 0 until input.width.toInt()) {

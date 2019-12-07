@@ -156,12 +156,7 @@ object SDES : CipherInterface {
     }
 
     private fun decrypt(input: Int): Int {
-        val k1 = key.k1()
-        val k2 = key.k2()
-        var data = sdesProcedure(inputPermitation(input.toInt()), k1)
-        data = swap(data)
-
-        return inversePermutate(sdesProcedure(data, k2))
+        return encrypt(input)
     }
 
     override fun encrypt(input: Image, redArray: Array<Array<Double>>, greenArray: Array<Array<Double>>, blueArray: Array<Array<Double>>) {
