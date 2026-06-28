@@ -1,0 +1,15 @@
+# Build output
+target/
+out/
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Claude
+.claude/
+
+# OS
+Thumbs.db
+.DS_Store

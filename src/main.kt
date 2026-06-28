@@ -118,3 +118,5 @@ class GUI : View("Ciphers") {
 class Ciphers : App() {
     override val primaryView = GUI::class
 }
+
+fun main(args: Array<String>) = launch<Ciphers>(args)
